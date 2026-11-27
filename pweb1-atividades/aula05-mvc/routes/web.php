@@ -1,10 +1,27 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Domain\ProdutoUnitario;
-use App\Domain\ProdutoPorPeso;
+//use App\Domain\ProdutoUnitario;
+//use App\Domain\ProdutoPorPeso;
+use App\Http\Controllers\PaginaController;
+use App\Http\Controllers\ProdutoController;
 
 
+// Rotas de Páginas
+Route::get('/', [PaginaController::class, 'inicio'])->name('inicio');
+Route::get('/sobre', [PaginaController::class, 'sobre'])->name('sobre');
+Route::get('/contato', [PaginaController::class, 'contato'])->name('contato');
+
+// Rotas de Produtos
+Route::get('/produtos', [ProdutoController::class, 'index'])->name('produtos.index');
+Route::get('/produtos/{id}', [ProdutoController::class, 'show'])->name('produtos.show');
+
+// Fallback
+Route::fallback(function () {
+    return response('Essa página não existe no sistema da Feira.', 404);
+});
+
+/*
 Route::get('/', function () {
     return view('sobre');
 })->name('inicio');
@@ -54,3 +71,4 @@ Route::get('/produtos', function () {
     
     return view('produtos.index', ['produtos' => $produtos]);
 })->name('produtos.index');
+*/

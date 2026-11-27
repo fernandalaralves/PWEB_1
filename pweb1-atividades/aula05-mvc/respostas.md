@@ -51,10 +51,24 @@ O Laravel lança um erro de sintaxe (ParseError ou ViewException), pois a engine
  O @forelse já possui o bloco @empty embutido, permitindo tratar o caso de a lista estar vazia (mostrando uma mensagem amigável) sem precisar de um @if(count($produtos) > 0) antes do loop. Ele deixa o código mais limpo e legível.
 
 ## Atividade 07
-...
+### O que mudou na coluna de ação do route:list?
+ Antes apareciam Closure (funções anônimas), agora aparecem os caminhos dos controllers (ex: App\Http\Controllers\PaginaController@inicio).
+
+### Qual é o namespace do PaginaController? Por que ele bate com a pasta onde o arquivo está?
+ O namespace é App\Http\Controllers. Ele bate com a pasta devido ao padrão PSR-4, onde o namespace reflete a estrutura de diretórios dentro de app/.
+
+### O que acontece se você errar o nome do método na rota (por exemplo, 'sobr')?
+ O Laravel lança um erro ReflectionException: Method App\Http\Controllers\PaginaController::sobr() does not exist.
 
 ## Atividade 08
-...
+### Na listagem, o mesmo método dá resultados diferentes para cada item. Que conceito da Aula 03 é esse?
+ É o Polimorfismo. O método getDescricao() é chamado na listagem, mas cada classe filha (ProdutoUnitario, ProdutoPorPeso) retorna uma string diferente.
+
+### O que o abort(404) faz? Qual status aparece no curl.exe -i de /produtos/99?
+ O abort(404) interrompe a execução e renderiza a página de erro 404. No curl, o status retornado é 404 Not Found.
+
+### Quem chama o seu controller? Descreva o caminho desde a URL até a view.
+O usuário acessa a URL no navegador -> O arquivo public/index.php recebe a requisição -> O Kernel do Laravel processa e encontra a Rota -> A Rota chama o método do Controller -> O Controller prepara os dados e chama a View -> A View gera o HTML final.
 
 ## Atividade 09
 ...
