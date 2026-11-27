@@ -8,6 +8,11 @@
 <body>
     @include('partials.menu')
     <main>
+        @if (session('sucesso'))
+    <div style="background: #d4edda; color: #155724; padding: 10px; margin-bottom: 20px; border-radius: 5px;">
+        {{ session('sucesso') }}
+    </div>
+@endif
         @yield('conteudo')
     </main>
     <footer style="margin-top: 50px; text-align: center; padding: 20px; background: #eee;">

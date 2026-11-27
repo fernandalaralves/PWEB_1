@@ -4,7 +4,7 @@
 
 @section('conteudo')
     <h1>Produtos da Feira</h1>
-    
+    <a href="{{ route('produtos.create') }}" style="display: inline-block; margin-bottom: 15px; padding: 10px; background: blue; color: white; text-decoration: none;">+ Novo Produto</a>
     <table border="1" style="width: 100%; text-align: left; border-collapse: collapse;">
         <thead>
             <tr style="background-color: #eee;">

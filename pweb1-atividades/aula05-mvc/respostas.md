@@ -71,4 +71,11 @@ O Laravel lança um erro de sintaxe (ParseError ou ViewException), pois a engine
 O usuário acessa a URL no navegador -> O arquivo public/index.php recebe a requisição -> O Kernel do Laravel processa e encontra a Rota -> A Rota chama o método do Controller -> O Controller prepara os dados e chama a View -> A View gera o HTML final.
 
 ## Atividade 09
-...
+### Quando a validação falha, por que os campos continuam preenchidos? Quem faz isso?
+ Porque usamos a diretiva {{ old('nome') }} nos campos do formulário. Quando a validação falha, o Laravel devolve os dados da requisição anterior temporariamente na sessão (flash session). O helper old() recupera esses dados para que o usuário não precise digitar tudo de novo.
+
+### Por que o store redireciona em vez de mostrar uma view diretamente?
+Por causa do padrão Post/Redirect/Get (PRG). Se o store retornasse uma view direto, ao usuário apertar F5, o navegador tentaria reenviar o formulário (POST) novamente, duplicando o cadastro. O redirecionamento força o navegador a fazer um GET na página de listagem, evitando duplicidade.
+
+### Os itens cadastrados continuam lá depois que você fecha o navegador? Por quê? O que vai resolver isso nas próximas aulas?
+Não. Porque os dados estão salvos na sessão do PHP (no arquivo de sessão do servidor), que expira ao fechar o navegador ou após um tempo determinado. Para os dados persistirem, precisamos salvá-los em um Banco de Dados (utilizando Eloquent/Models), que é o tema das próximas aulas.
