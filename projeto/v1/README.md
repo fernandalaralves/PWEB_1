@@ -10,12 +10,22 @@ Site pessoal em **PHP puro** (sem frameworks). Tudo roda em um único
 
 ## Como rodar
 
-```bash
-cd projeto/v1
-php -S localhost:8000 -d display_errors=1 -d output_buffering=0
+O projeto pode ser executado com Docker, sem instalar PHP no Windows. Inicie o
+Docker Desktop e, no PowerShell, a partir da raiz do repositório, execute:
+
+```powershell
+Set-Location .\projeto\v1
+docker run --rm -p 8000:8000 --mount "type=bind,source=$($PWD.Path),target=/app" -w /app php:8.3-cli php -S 0.0.0.0:8000 -d display_errors=1 -d output_buffering=0
 ```
 
-Abra **http://localhost:8000**. Para parar: `Ctrl + C`.
+Na primeira execução, o Docker baixa a imagem oficial `php:8.3-cli`. Quando o
+terminal indicar que o servidor iniciou, abra **http://localhost:8000**. Deixe
+o terminal aberto enquanto usa o site; para parar o servidor, pressione
+`Ctrl + C`. A opção `--rm` remove o container ao encerrar, mas os arquivos do
+projeto permanecem na pasta local.
+
+Se a porta `8000` já estiver ocupada, altere o mapeamento para `-p 8001:8000`
+e abra **http://localhost:8001**.
 
 ---
 

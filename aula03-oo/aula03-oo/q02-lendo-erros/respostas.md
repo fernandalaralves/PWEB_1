@@ -13,11 +13,11 @@
 **1.1 Preencha a tabela, na ordem em que os erros apareceram:**
 
 | Rodada | Linha | Tipo da mensagem (Warning ou Fatal error) | O que estava errado | Como corrigiu |
-|---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
+|---     |---    |---                                        |---                  |---            |
+| 1      | 17    | Warning + Fatal error                     | $aluno->$nome — variável $nome não existia;                                    |
+| 2      | 18    | Fatal error (TypeError)                   |                                     |
+| 3      | 19    | Fatal error|                                         |
+| 4      | 13    |Warning |                                         |
 
 ## 2. Saídas do terminal
 
