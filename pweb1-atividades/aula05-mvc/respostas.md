@@ -26,8 +26,22 @@ O status é 302 (Found). O cabeçalho que indica o redirecionamento é o Locatio
 ### Por que o link continuou funcionando depois que a URL mudou?
 Porque o link foi construído usando o helper route('sobre'), que busca a URL a partir do nome da rota e não da URL fixa. Como o nome da rota (->name('sobre')) não mudou, o Laravel consegue resolver o link correto dinamicamente.
 
+## Atividade 04
+### O POST pelo curl devolveu 419. Que proteção é essa? Qual cookie da atividade 02 da aula anterior tem relação com ela?
+É a proteção contra **CSRF (Cross-Site Request Forgery)**. Ela impede que sites maliciosos enviem requisições em nome do usuário. O cookie relacionado é o **`XSRF-TOKEN`** (ou `laravel_session`), que armazena o token de sessão. O Laravel exige que o formulário envie esse token junto com os dados para validar a requisição.
+
+### Como um formulário da sua própria página consegue passar por essa proteção? (Vocêvai fazer isso na atividade 09.)
+ Adicionando a diretiva **`@csrf`** dentro da tag `<form>`. Ela gera um campo oculto (`<input type="hidden" name="_token" value="...">`) com o token de segurança, que o Laravel valida automaticamente ao receber o POST.
+
 ## Atividade 05
-...
+### O HTML que o navegador recebeu (Ctrl+U) tem @extends ou @yield? Por quê? Quem transformou o Blade em HTML?
+Não. O que aparece no navegador é apenas o HTML final e puro. O Blade é uma engine do lado do servidor (PHP). O Laravel processa todas as diretivas (@extends, @yield, @section) e gera o HTML estático antes de enviar a resposta para o navegador.
+
+### Por que o CSS fica em public/css, e não em resources/views?
+A pasta public é a única pasta do projeto acessível diretamente pelo navegador do usuário. Arquivos em resources são privados e precisam passar pelo processamento do PHP. Se o CSS ficasse lá, o navegador não conseguiria carregá-lo.
+
+### O que acontece se você esquecer o @endsection?
+O Laravel lança um erro de sintaxe (ParseError ou ViewException), pois a engine do Blade não consegue fechar o bloco da seção @section corretamente, interrompendo o carregamento da página.
 
 ## Atividade 06
 ...
