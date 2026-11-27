@@ -44,7 +44,11 @@ A pasta public é a única pasta do projeto acessível diretamente pelo navegado
 O Laravel lança um erro de sintaxe (ParseError ou ViewException), pois a engine do Blade não consegue fechar o bloco da seção @section corretamente, interrompendo o carregamento da página.
 
 ## Atividade 06
-...
+### Qual a diferença entre {{ }} e {!! !!} ? Qual função da Aula 02 o {{ }} usa por baixo?
+ O {{ }} escapa os caracteres especiais de HTML (como < e >), transformando-os em entidades seguras e evitando ataques XSS. O {!! !!} renderiza o conteúdo exatamente como foi digitado (HTML puro). Por baixo dos panos, o {{ }} usa a função nativa do PHP htmlspecialchars() (encapsulada no helper e() do Laravel).
+
+### Por que usar @forelse em vez de @foreach com um @if separado?
+ O @forelse já possui o bloco @empty embutido, permitindo tratar o caso de a lista estar vazia (mostrando uma mensagem amigável) sem precisar de um @if(count($produtos) > 0) antes do loop. Ele deixa o código mais limpo e legível.
 
 ## Atividade 07
 ...

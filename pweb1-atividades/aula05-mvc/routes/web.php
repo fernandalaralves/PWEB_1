@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Domain\ProdutoUnitario;
+use App\Domain\ProdutoPorPeso;
 
 
 Route::get('/', function () {
@@ -40,3 +42,15 @@ Route::fallback(function () {
 Route::get('/contato', function () {
     return view('contato');
 })->name('contato');
+
+//atividade 6
+Route::get('/produtos', function () {
+    $produtos = [
+        new ProdutoUnitario('Queijo coalho', 35.00),
+        new ProdutoPorPeso('Rapadura', 6.50),
+        new ProdutoUnitario('Mel de abelha', 28.00),
+        new ProdutoPorPeso('Carne de sol', 45.00),
+    ];
+    
+    return view('produtos.index', ['produtos' => $produtos]);
+})->name('produtos.index');
