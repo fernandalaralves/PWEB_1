@@ -1,27 +1,54 @@
 # Respostas: sábado letivo (28/11/2026)
 
-Nome: _(seu nome)_
-Tema: _(número e nome)_
+Nome: Fernanda Lara
+Tema: Feira Digital
 
 ## R02: Classes do domínio
 
 ### Saída do tinker
 ```
-(cole aqui a saída do terminal)
+Psy Shell v0.12.24 (PHP 8.5.12 — cli) by Justin Hileman
+New PHP manual is available (latest: 3.1.4). Update with doc --update-manual
+
+$p = new App\Domain\Feira\ProdutoPorPeso('Feijão', 12.0);
+= App\Domain\Feira\ProdutoPorPeso {#7450}
+
+$p->calcularPreco(2.5);
+= 30.0
+
+$p->paraArray();
+= [
+"nome" => "Feijão",
+"tipo" => "por kg",
+"preco" => 12.0,
+]
+
+new App\Domain\Feira\ProdutoUnitario('Rapadura', 0);
+InvalidArgumentException O preço deve ser maior que zero.
 ```
 
 a) Saída colada acima.
-b) Tabela de classes preenchida no README.md: _(sim/não)_
-c) _(responda aqui)_
+b) Tabela de classes preenchida no README.md: SIM  
+c)  Devido ao padrão PSR-4 (usado pelo Composer). O framework usa o namespace para mapear onde o arquivo está. O namespace `App\Domain\Feira` aponta para a pasta `app/Domain/Feira`, e a classe `Produto` aponta para `Produto.php`. Se não bater, o autoload falha.
 
 ## R03: Rotas rápidas
 
 ### Saídas
 ```
-(cole aqui o curl.exe -i de /status, /manutencao e /inicio)
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.5.12
+Cache-Control: no-cache, private
+Date: Sat, 05 Dec 2026 21:07:33 GMT
+Content-Type: application/json
+Set-Cookie: XSRF-TOKEN=eyJpdiI6IjZaR0RiOXVDMGpKNlNBYzFITWZObXc9PSIsInZhbHVlIjoid2JmTTlnV3lxb1IxbndDaU1nRnlENU1hWVgrN2loZDZTNzV0R3FBMnFVVHEwa25tQXMxR1lKRXdkTVlBV3JnYTdwd0ZJTk9WRGszNFNDbzZZeGE3WGYyL2sxeHVqaWdWWmVxc2tDNFBOMmNTOExtRFI0aFk0dWJwQ1hiYm5zekoiLCJtYWMiOiIzNWE4YWViODZhODA1YWRhYzA0MjdmNzQ2NmI5NWU2YjlmNzYxZGQ5ZmE2MmFjNDk0OGU1ZjY3ODA5ZWRiMjcyIiwidGFnIjoiIn0%3D; expires=Sat, 05 Dec 2026 23:07:33 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6InFpVFZmSmJMdzBBRlpwUHdNYWhYM0E9PSIsInZhbHVlIjoiVmMzcThybXU3eTg1YlhKSmNueFJJRVpXK1htbDhkSnNrSnI4cDU5YUdRSll2aURYandSN3lGdVFEZlJqQnRoV0N4clNxTzlHeGtPL01nbjd1eUt3Y3dhREozNWp3dGh3S3QrYndjQmUrL1Q1RHpNSnIwMmJlTTJkVUREd0RONkEiLCJtYWMiOiJhODc1YzdiMzhhOTc2MDZlNDdhNmZhY2E2YTMwY2VhODYyYjU0NWI3ZWFhMzdkN2FhMGE3YzNmNDJmYmIwZTNiIiwidGFnIjoiIn0%3D; expires=Sat, 05 Dec 2026 23:07:33 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+{"sistema":"Feira Digital do Sert\u00e3o","tema":"Tema 01: venda de produtos da feira","autor":"Fernanda Lara","versao":"1.0"}
 ```
 
-a) Content-Type do /status: _(responda aqui)_ — Location do /inicio: _(responda aqui)_
+a) Content-Type do /status: application/json — Location do /inicio: _(responda aqui)_
 b) _(responda aqui)_
 c) _(responda aqui)_
 
